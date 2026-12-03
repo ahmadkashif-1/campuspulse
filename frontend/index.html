@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="CampusPulse school operations dashboard">
+    <title>CampusPulse | School Edition</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-frame">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="CampusPulse home">
+          <span id="school-logo-mark" class="brand-mark" aria-hidden="true">CP</span>
+          <img id="school-logo" class="school-logo" alt="" hidden>
+          <span class="brand-name">CampusPulse<small>School Edition</small></span>
+        </a>
+        <div class="school-heading">
+          <strong id="school-name">Horizon International Academy, Metro Campus</strong>
+          <span id="school-tagline"><i class="live-dot"></i>School operations</span>
+        </div>
+        <div id="session-controls" class="session-controls" hidden>
+          <button id="reset-demo" class="button button-light button-small" type="button" hidden>Reset Demo</button>
+          <div class="role-switcher" role="group" aria-label="Switch demo role">
+            <button type="button" data-role="PRINCIPAL">Principal</button>
+            <button type="button" data-role="TEACHER">Teacher</button>
+            <button type="button" data-role="PARENT">Parent</button>
+          </div>
+          <button id="sign-out" class="icon-button" type="button" aria-label="Sign out" title="Sign out">↪</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="login-view" class="login-layout">
+          <div class="welcome-copy">
+            <span class="overline">YOUR SCHOOL, IN SYNC</span>
+            <h1>A better school day,<br><em>by design.</em></h1>
+            <p>One calm, connected workspace for school leaders, teachers, and families.</p>
+            <div class="welcome-note"><span class="note-icon">✦</span><span>Live school workspace <b>·</b> Metro Campus</span></div>
+          </div>
+          <section class="login-card" aria-labelledby="login-title">
+            <div class="card-heading">
+              <span class="overline">DEMO ACCESS</span>
+              <h2 id="login-title">Step into your school</h2>
+              <p>Choose a workspace to continue. No password needed.</p>
+            </div>
+            <div class="login-roles">
+              <button class="login-role principal-role" type="button" data-role="PRINCIPAL">
+                <span class="role-symbol">⌂</span><span><b>Principal</b><small>School-wide command center</small></span><span class="role-arrow">→</span>
+              </button>
+              <button class="login-role" type="button" data-role="TEACHER">
+                <span class="role-symbol">✎</span><span><b>Senior Teacher</b><small>Classes, schedule &amp; attendance</small></span><span class="role-arrow">→</span>
+              </button>
+              <button class="login-role" type="button" data-role="PARENT">
+                <span class="role-symbol">♡</span><span><b>Parent</b><small>Your child's school journey</small></span><span class="role-arrow">→</span>
+              </button>
+            </div>
+            <details class="password-login">
+              <summary>Sign in with email instead</summary>
+              <form id="login-form">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="username" required>
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+                <button class="button button-primary full-width" type="submit">Sign in</button>
+              </form>
+            </details>
+          </section>
+        </section>
+
+        <section id="application-view" hidden>
+          <div class="workspace-heading">
+            <div>
+              <span id="workspace-kicker" class="overline">SCHOOL COMMAND CENTER</span>
+              <h1 id="workspace-title">Good morning</h1>
+              <p id="workspace-description">A clear view of today's school.</p>
+            </div>
+            <div class="workspace-tools">
+              <label class="date-control" for="operating-date"><span>Workspace date</span><input id="operating-date" type="date"></label>
+              <button id="refresh-view" class="button button-light" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+            </div>
+          </div>
+
+          <section id="principal-view" class="role-view" hidden>
+            <div id="principal-kpis" class="kpi-grid" aria-label="School key indicators"></div>
+            <nav class="tabs" role="tablist" aria-label="Principal workspace">
+              <button class="tab active" id="tab-overview" type="button" role="tab" aria-selected="true" data-tab="principal-overview">Overview</button>
+              <button class="tab" id="tab-attendance" type="button" role="tab" aria-selected="false" data-tab="principal-attendance">Attendance register</button>
+              <button class="tab" id="tab-proxies" type="button" role="tab" aria-selected="false" data-tab="principal-proxies">Teacher pulse</button>
+              <button class="tab" id="tab-attendance-statistics" type="button" role="tab" aria-selected="false" data-tab="principal-attendance-statistics">Monthly attendance</button>
+              <button class="tab" id="tab-actions" type="button" role="tab" aria-selected="false" data-tab="principal-actions">Approvals &amp; outbox</button>
+              <button class="tab" id="tab-timetable" type="button" role="tab" aria-selected="false" data-tab="principal-timetable">Live timetable</button>
+              <button class="tab" id="tab-campaigns" type="button" role="tab" aria-selected="false" data-tab="principal-campaigns">PTM &amp; fees</button>
+              <button class="tab" id="tab-branding" type="button" role="tab" aria-selected="false" data-tab="principal-branding">School branding</button>
+              <button class="tab" id="tab-imports" type="button" role="tab" aria-selected="false" data-tab="principal-imports">Bulk CSV import</button>
+            </nav>
+
+            <section id="principal-overview" class="tab-panel" role="tabpanel" aria-labelledby="tab-overview">
+              <div class="section-heading overview-heading">
+                <div><h2>School at a glance</h2><p>Live operations, attendance patterns, and the next actions for your team.</p></div>
+                <span id="overview-date" class="overview-date"></span>
+              </div>
+              <div class="overview-grid">
+                <article class="panel trend-panel">
+                  <div class="panel-heading-row">
+                    <div><h2>Student attendance</h2><p id="attendance-trend-caption">Daily attendance from submitted classroom registers.</p></div>
+                    <label class="trend-range" for="attendance-trend-range">Range
+                      <select id="attendance-trend-range">
+                        <option value="7">7 days</option>
+                        <option value="14">14 days</option>
+                        <option value="30">30 days</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div id="attendance-trend-chart" class="attendance-trend-chart" aria-live="polite"></div>
+                  <div id="attendance-trend-legend" class="trend-legend"></div>
+                  <button id="export-attendance-trend" class="button button-light button-small" type="button">Export this range</button>
+                </article>
+                <article class="panel attention-panel">
+                  <div class="panel-heading-row"><div><h2>Needs your attention</h2><p>Prioritized from the selected date.</p></div><span class="attention-spark" aria-hidden="true">✦</span></div>
+                  <div id="overview-attention" class="attention-list"></div>
+                </article>
+                <article class="panel pulse-panel">
+                  <div class="panel-heading-row"><div><h2>Today’s school pulse</h2><p>Staff availability and family follow-ups.</p></div></div>
+                  <div id="overview-pulse" class="overview-pulse"></div>
+                </article>
+                <article class="panel quick-actions-panel">
+                  <div class="panel-heading-row"><div><h2>Quick actions</h2><p>Jump directly into the work that needs doing.</p></div></div>
+                  <div class="quick-action-grid">
+                    <button class="quick-action" type="button" data-open-tab="principal-attendance"><span aria-hidden="true">✓</span><b>Take attendance</b><small>Record the register for any classroom</small></button>
+                    <button class="quick-action" type="button" data-open-tab="principal-proxies"><span aria-hidden="true">↗</span><b>Plan class coverage</b><small>Rank substitutes and approve a timetable update</small></button>
+                    <button class="quick-action" type="button" data-open-tab="principal-actions"><span aria-hidden="true">✓</span><b>Review messages</b><small>Approve or edit parent communications</small></button>
+                    <button class="quick-action" type="button" data-open-tab="principal-timetable"><span aria-hidden="true">▦</span><b>View live timetable</b><small>See approved cover in today’s schedule</small></button>
+                    <button class="quick-action" type="button" data-open-tab="principal-campaigns"><span aria-hidden="true">✉</span><b>Contact families</b><small>Prepare PTM invites or fee reminders</small></button>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section id="principal-attendance" class="tab-panel" role="tabpanel" aria-labelledby="tab-attendance" hidden>
+              <div class="section-heading">
+                <div><h2>Class attendance register</h2><p>Choose any classroom, record every student, and queue absence alerts for review.</p></div>
+                <label class="attendance-class-control" for="principal-attendance-classroom">Classroom
+                  <select id="principal-attendance-classroom"><option value="">Choose a classroom</option></select>
+                </label>
+              </div>
+              <div id="principal-attendance-roster" class="attendance-roster principal-attendance-roster"></div>
+              <div class="principal-attendance-actions">
+                <span class="attendance-helper">Every learner must have a status before submitting. Parents are not messaged automatically.</span>
+                <button id="submit-principal-attendance" class="button button-primary" type="button" disabled>Save class attendance</button>
+              </div>
+            </section>
+
+            <section id="principal-proxies" class="tab-panel" role="tabpanel" aria-labelledby="tab-proxies">
+              <div class="section-heading">
+                <div><h2>Teacher pulse</h2><p>Staff presence, teaching load, and explainable substitute recommendations.</p></div>
+                <button id="proxy-bulk-approve" class="button button-primary" type="button">Approve all proxy notices</button>
+              </div>
+              <div id="teacher-pulse" class="teacher-grid"></div>
+              <div id="proxy-plans" class="stack-list"></div>
+            </section>
+
+            <section id="principal-attendance-statistics" class="tab-panel" role="tabpanel" aria-labelledby="tab-attendance-statistics" hidden>
+              <div class="section-heading">
+                <div><h2>Monthly attendance statistics</h2><p>Review student and teacher attendance separately.</p></div>
+                <label class="month-control" for="attendance-stats-month">Attendance month
+                  <input id="attendance-stats-month" type="month">
+                </label>
+              </div>
+              <p class="statistics-note">Student rates use submitted records only; late arrivals count as attended. Teacher rates use weekdays to date; unmarked weekdays are assumed present.</p>
+              <div id="monthly-attendance-statistics" class="monthly-statistics-grid" aria-live="polite"></div>
+            </section>
+
+            <section id="principal-actions" class="tab-panel" role="tabpanel" aria-labelledby="tab-actions" hidden>
+              <div class="section-heading">
+                <div><h2>Approval queue</h2><p>Review and edit every message before it's sent.</p></div>
+                <button id="actions-bulk-approve" class="button button-primary" type="button">Approve all pending</button>
+              </div>
+              <div id="pending-actions" class="stack-list"></div>
+              <div class="section-heading outbox-heading">
+                <div><h2>Sent WhatsApp messages</h2><p>Recent delivery receipts from live and demo mode.</p></div>
+                <span id="outbox-count" class="count-pill">0 messages</span>
+              </div>
+              <div id="sent-outbox" class="outbox-grid"></div>
+            </section>
+
+            <section id="principal-timetable" class="tab-panel" role="tabpanel" aria-labelledby="tab-timetable" hidden>
+              <div class="section-heading">
+                <div><h2>Live school timetable</h2><p>Approved proxy assignments appear as the active teacher.</p></div>
+                <div class="filter-row">
+                  <label for="grade-filter">Grade</label><select id="grade-filter"><option value="">All grades</option></select>
+                  <label for="section-filter">Section</label><select id="section-filter"><option value="">All sections</option></select>
+                </div>
+              </div>
+              <div id="live-timetable" class="period-list"></div>
+            </section>
+
+            <section id="principal-campaigns" class="tab-panel" role="tabpanel" aria-labelledby="tab-campaigns" hidden>
+              <div class="section-heading">
+                <div><h2>Family communication</h2><p>Prepare thoughtful messages for principal review before delivery.</p></div>
+                <label class="language-control" for="campaign-language">WhatsApp language
+                  <select id="campaign-language">
+                    <option value="ENGLISH">English</option>
+                    <option value="ROMAN_URDU">Roman Urdu</option>
+                    <option value="BILINGUAL">Bilingual</option>
+                  </select>
+                </label>
+              </div>
+              <div class="campaign-grid">
+                <article class="campaign-card">
+                  <span class="campaign-icon">▣</span><h3>Parent-teacher meeting</h3>
+                  <p>Draft a personalized invitation for families in selected classrooms.</p>
+                  <label for="ptm-date">Meeting date</label><input id="ptm-date" type="date">
+                  <label for="ptm-time">Time window</label><input id="ptm-time" type="text" value="10:00 AM to 12:00 PM" maxlength="100">
+                  <div id="campaign-classes" class="classroom-checklist"></div>
+                  <button id="draft-ptm" class="button button-primary full-width" type="button">Draft PTM invites</button>
+                </article>
+                <article class="campaign-card fee-campaign">
+                  <span class="campaign-icon">◷</span><h3>Overdue fee reminders</h3>
+                  <p>Prepare a courteous reminder for every overdue account.</p>
+                  <div class="fee-callout"><b>Approval first</b><span>Messages are added to the pending queue. Nothing is sent automatically.</span></div>
+                  <button id="draft-fees" class="button button-primary full-width" type="button">Draft overdue reminders</button>
+                </article>
+              </div>
+            </section>
+
+            <section id="principal-branding" class="tab-panel" role="tabpanel" aria-labelledby="tab-branding" hidden>
+              <div class="section-heading"><div><h2>School branding</h2><p>Personalize the school identity used across the dashboard and WhatsApp drafts.</p></div></div>
+              <form id="branding-form" class="branding-form">
+                <label for="branding-name">School name<input id="branding-name" name="name" maxlength="200" required></label>
+                <label for="branding-city">City<input id="branding-city" name="city" maxlength="100" required></label>
+                <label for="branding-tagline">Tagline<input id="branding-tagline" name="tagline" maxlength="300"></label>
+                <label for="branding-principal">Principal name<input id="branding-principal" name="principal_name" maxlength="160"></label>
+                <label for="branding-logo">Logo URL<input id="branding-logo" name="logo_url" type="url" maxlength="500" placeholder="https://school.example/logo.png"></label>
+                <label for="branding-language">Default WhatsApp language
+                  <select id="branding-language" name="default_whatsapp_lang">
+                    <option value="ENGLISH">English</option>
+                    <option value="ROMAN_URDU">Roman Urdu</option>
+                    <option value="BILINGUAL">Bilingual</option>
+                  </select>
+                </label>
+                <div class="branding-actions">
+                  <button class="button button-primary" type="submit">Save school branding</button>
+                  <span id="branding-feedback" class="form-feedback" aria-live="polite"></span>
+                </div>
+              </form>
+            </section>
+
+            <section id="principal-imports" class="tab-panel" role="tabpanel" aria-labelledby="tab-imports" hidden>
+              <div class="section-heading"><div><h2>Bulk CSV onboarding</h2><p>Download a sample, import rows, and review row-level validation feedback.</p></div></div>
+              <div class="import-grid">
+                <article class="campaign-card import-card">
+                  <span class="campaign-icon">♙</span><h3>Students &amp; families</h3>
+                  <p>Students are matched by roll number. Missing classrooms and parent accounts are created as needed.</p>
+                  <button id="student-template-download" class="button button-light" type="button">Download sample CSV</button>
+                  <form id="student-import-form" class="import-form">
+                    <label for="student-csv">Upload CSV<input id="student-csv" name="file" type="file" accept=".csv,text/csv" required></label>
+                    <button class="button button-primary full-width" type="submit">Upload students</button>
+                  </form>
+                  <div id="student-import-result" class="import-result" aria-live="polite"></div>
+                </article>
+                <article class="campaign-card import-card">
+                  <span class="campaign-icon">✎</span><h3>Teachers &amp; profiles</h3>
+                  <p>Teachers are matched by employee code and receive an account and teaching profile.</p>
+                  <button id="teacher-template-download" class="button button-light" type="button">Download sample CSV</button>
+                  <form id="teacher-import-form" class="import-form">
+                    <label for="teacher-csv">Upload CSV<input id="teacher-csv" name="file" type="file" accept=".csv,text/csv" required></label>
+                    <button class="button button-primary full-width" type="submit">Upload teachers</button>
+                  </form>
+                  <div id="teacher-import-result" class="import-result" aria-live="polite"></div>
+                </article>
+              </div>
+            </section>
+          </section>
+
+          <section id="teacher-view" class="role-view" hidden>
+            <div id="teacher-summary" class="teacher-summary"></div>
+            <div class="content-grid">
+              <section class="panel">
+                <div class="section-heading"><div><h2>My schedule</h2><p>Regular classes and approved proxy alerts.</p></div></div>
+                <div id="teacher-timetable" class="period-list"></div>
+              </section>
+              <section class="panel attendance-panel">
+                <div class="section-heading"><div><h2>Quick attendance</h2><p>Mark each learner in a few taps.</p></div></div>
+                <label for="attendance-classroom">Assigned classroom</label>
+                <select id="attendance-classroom"><option value="">Choose a classroom</option></select>
+                <div id="attendance-roster" class="attendance-roster"></div>
+                <button id="submit-attendance" class="button button-primary full-width" type="button" disabled>Submit attendance</button>
+              </section>
+            </div>
+          </section>
+
+          <section id="parent-view" class="role-view" hidden>
+            <div class="section-heading"><div><h2>Your family</h2><p>Attendance updates and school messages, all in one place.</p></div><span id="parent-school-name" class="parent-welcome">Horizon International Academy</span></div>
+            <div id="parent-children" class="children-grid"></div>
+            <div class="content-grid parent-content">
+              <section class="panel"><div class="section-heading"><div><h2>Recent attendance</h2><p>Your children's latest classroom updates.</p></div></div><div id="parent-attendance" class="stack-list"></div></section>
+              <section class="panel"><div class="section-heading"><div><h2>WhatsApp notifications</h2><p>Messages delivered to your family.</p></div></div><div id="parent-notifications" class="parent-notifications"></div></section>
+            </div>
+          </section>
+        </section>
+      </main>
+      <footer class="footer">
+        <div class="footer-brand"><span>CampusPulse <b>·</b> School Edition</span><span>Built by Ahmad Kashif <b>·</b> Open-Source School Operations OS</span></div>
+        <div class="footer-links">
+          <a href="https://pk.linkedin.com/in/ahmad-kashif-dev1" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/ahmadkashif-1/campuspulse" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          <a class="footer-cta" href="https://pk.linkedin.com/in/ahmad-kashif-dev1" target="_blank" rel="noopener noreferrer">Want this deployed and customized for your school? Connect on LinkedIn.</a>
+        </div>
+      </footer>
+    </div>
+    <aside class="creator-promo" aria-label="CampusPulse free demo and creator information">
+      <div class="creator-promo-copy">
+        <span class="promo-label">FREE DEMO EDITION</span>
+        <strong>Made by Ahmad Kashif</strong>
+        <span>Explore the project—or get a custom school deployment with stronger security and an enhanced frontend.</span>
+      </div>
+      <div class="creator-promo-actions">
+        <a class="promo-project-link" href="https://github.com/ahmadkashif-1/campuspulse" target="_blank" rel="noopener noreferrer">View GitHub project</a>
+        <a class="promo-contact-link" href="https://pk.linkedin.com/in/ahmad-kashif-dev1" target="_blank" rel="noopener noreferrer">Customize this for your school <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
